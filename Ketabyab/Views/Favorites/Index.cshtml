@@ -1,0 +1,38 @@
+﻿@model IEnumerable<Ketabyab.Models.Entities.Book>
+@{
+    ViewData["Title"] = "لیست علاقه‌مندی‌ها";
+}
+
+<h2>علاقه‌مندی‌های من</h2>
+
+@if (!Model.Any())
+{
+    <p>شما هنوز کتابی به علاقه‌مندی‌ها اضافه نکرده‌اید.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>نام کتاب</th>
+                <th>نویسنده</th>
+                <th>سال انتشار</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model)
+            {
+                <tr>
+                    <td>@book.Title</td>
+                    <td>@book.Author?.Name</td>
+                    <td>@book.PublicationYear</td>
+                    <td>
+                        <a asp-controller="Books" asp-action="Details" asp-route-id="@book.Id" class="btn btn-info">جزئیات</a>
+                        <a asp-controller="Favorites" asp-action="Remove" asp-route-id="@book.Id" class="btn btn-danger">حذف</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

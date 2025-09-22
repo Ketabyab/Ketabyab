@@ -1,0 +1,271 @@
+﻿@model Ketabyab.Models.ViewModels.BookSearchViewModel
+@{
+    ViewData["Title"] = "جستجوی پیشرفته کتاب";
+    var languages = ViewBag.Languages as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+    int minPagesRange = ViewBag.MinPagesRange ?? 0;
+    int maxPagesRange = ViewBag.MaxPagesRange ?? 2000;
+}
+@{
+    var favIds = ViewBag.FavoriteBookIds as List<int>;
+}
+
+
+<section>
+    <div class="container-fluid mx-0 px-0 advc-srch-background p-5" dir="rtl">
+
+        <div class="container bg-light p-4 rounded-4 shadow" style="max-width: 1000px">
+            <h3 class="fw-bold text-center mb-4">جستجوی پیشرفته</h3>
+
+            <form method="get" asp-action="Index" id="advancedSearchForm">
+                <div class="row gy-3">
+
+                    <div class="col-md-6 col-lg-4">
+                        <label class="form-label">عنوان کتاب</label>
+                        <input class="form-control" name="title" value="@Model.Title" placeholder="نام کتاب را وارد کنید" />
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <label class="form-label">نویسنده</label>
+                        <select class="form-select" asp-for="AuthorId" asp-items="Model.Authors">
+                            <option value="">همه نویسندگان</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <label class="form-label">انتشارات</label>
+                        <select class="form-select" asp-for="PublisherId" asp-items="Model.Publishers">
+                            <option value="">همه ناشرها</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <label class="form-label">زبان کتاب</label>
+                        <select class="form-select" asp-for="Language" asp-items="languages">
+                            <option value="">همه زبان‌ها</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <label class="form-label">دسته‌بندی</label>
+                        <select class="form-select" asp-for="SubjectId" asp-items="Model.Subjects">
+                            <option value="">همه دسته‌ها</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <label class="form-label">ترتیب نمایش</label>
+                        <select class="form-select" asp-for="OrderBy" name="orderBy">
+                            <option value="">پیش‌فرض</option>
+                            <option value="newest" selected="@(Model.OrderBy == "newest")">جدیدترین</option>
+                            <option value="shortest" selected="@(Model.OrderBy == "shortest")">کم‌ترین صفحات</option>
+                            <option value="mostViewed" selected="@(Model.OrderBy == "mostViewed")">پربازدیدترین</option>
+                            <option value="highestRated" selected="@(Model.OrderBy == "highestRated")">بیشترین امتیاز</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label text-primary">محدوده تعداد صفحات</label>
+                        <div id="pageSlider"></div>
+                        <div class="d-flex justify-content-between mt-2 small">
+                            <span>حداکثر: <strong id="maxPageVal">@Model.MaxPages</strong></span>
+                            <span>حداقل: <strong id="minPageVal">@Model.MinPages</strong></span>
+                        </div>
+                        <input type="hidden" name="MinPages" id="minPages" value="@Model.MinPages" />
+                        <input type="hidden" name="MaxPages" id="maxPages" value="@Model.MaxPages" />
+                    </div>
+                    <div class="col-12 text-center mt-2">
+                        <button type="submit" class="btn btn-danger px-5 py-2 rounded-pill shadow-sm">
+                            جستجو
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="container" dir="rtl">
+        <div class="row g-4 m-3">
+            @if (Model.Results == null || !Model.Results.Any())
+            {
+                <div class="col-12">
+                    <p class="text-muted">هیچ کتابی برای فیلترهای انتخاب‌شده پیدا نشد.</p>
+                </div>
+            }
+            else
+            {
+                foreach (var book in Model.Results)
+                {
+                    var isFav = favIds != null && favIds.Contains(book.Id);
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden position-relative h-100 w-100">
+                            <button class="btn btn-light rounded-circle position-absolute top-0 end-0 m-2 favorite-btn" data-book-id="@book.Id">
+                                <i class="bi @(isFav ? "bi-heart-fill text-danger" : "bi-heart")"></i>
+                            </button>
+
+                            <img src="@(string.IsNullOrEmpty(book.CoverImage) ? Url.Content("~/assets/placeholder-cover.jpg") : book.CoverImage)"
+                                 class="card-img-top"
+                                 style="height:220px; object-fit:cover"
+                                 alt="@book.Title" />
+
+                            <div class="p-3 bg-white d-flex flex-column">
+                                <h6 class="fw-bold text-dark mb-1 text-truncate" title="@book.Title">@book.Title</h6>
+
+                                <p class="text-muted mb-1 small">
+                                    <strong>نویسنده:</strong> @(book.AuthorName ?? "نامشخص") <br />
+                                    <strong>ناشر:</strong> @(book.PublisherName ?? "نامشخص")
+                                </p>
+
+                                <div class="mb-2">
+                                    <span class="text-warning"> ★★★★☆ </span>
+                                    <span class="small text-muted">(4.2)</span>
+                                </div>
+
+                                <div class="mt-auto d-grid">
+                                    <a asp-action="Details"
+                                       asp-route-id="@book.Id"
+                                       class="btn rounded-pill px-4 backColor">جزئیات</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+</section>
+
+@section Scripts {
+    <script>
+        // گرفتن AntiForgeryToken
+        function getAntiForgeryToken() {
+            const el = document.querySelector('input[name="__RequestVerificationToken"]');
+            return el ? el.value : '';
+        }
+
+        document.querySelectorAll('.favorite-btn').forEach(btn => {
+            btn.addEventListener('click', async function (e) {
+                e.preventDefault();
+
+                const icon = this.querySelector("i");
+                const bookId = this.getAttribute("data-book-id");
+                if (!bookId) return;
+
+                const isFavorited = icon.classList.contains("bi-heart-fill"); // وضعیت فعلی
+
+                // تغییر سریع UI
+                if (isFavorited) {
+                    // اگر قبلا توی علاقمندی بوده → برداشتن قلب قرمز
+                    icon.classList.remove("bi-heart-fill", "text-danger");
+                    icon.classList.add("bi-heart");
+                } else {
+                    // اگر نبوده → قرمز کردن قلب
+                    icon.classList.remove("bi-heart");
+                    icon.classList.add("bi-heart-fill", "text-danger");
+                }
+
+                const token = getAntiForgeryToken();
+                const body = new URLSearchParams();
+                body.append('bookId', bookId);
+
+                try {
+                    const response = await fetch(isFavorited ? '/Favorites/Remove' : '/Favorites/Add', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+                            'RequestVerificationToken': token,
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        body: body.toString(),
+                        credentials: 'same-origin'
+                    });
+
+                    let data;
+                    try {
+                        data = await response.json();
+                    } catch (err) {
+                        data = null;
+                    }
+
+                    // اگر کاربر لاگین نیست → ریدایرکت به صفحه ورود
+                    if (data && data.redirect) {
+                        window.location.href = data.redirect;
+                        return;
+                    }
+
+                    // موفقیت → همون تغییر UI بمونه
+                    if (data && data.success) {
+                        return;
+                    }
+
+                    // خطا → برگردوندن وضعیت UI
+                    if (isFavorited) {
+                        icon.classList.remove("bi-heart");
+                        icon.classList.add("bi-heart-fill", "text-danger");
+                    } else {
+                        icon.classList.remove("bi-heart-fill", "text-danger");
+                        icon.classList.add("bi-heart");
+                    }
+                    alert(data?.message ?? "خطا در بروزرسانی علاقه‌مندی.");
+                } catch (err) {
+                    console.error("خطا در بروزرسانی علاقه‌مندی:", err);
+                    // برگردوندن وضعیت
+                    if (isFavorited) {
+                        icon.classList.remove("bi-heart");
+                        icon.classList.add("bi-heart-fill", "text-danger");
+                    } else {
+                        icon.classList.remove("bi-heart-fill", "text-danger");
+                        icon.classList.add("bi-heart");
+                    }
+                    alert("خطا در ارتباط با سرور. دوباره تلاش کنید.");
+                }
+            });
+        });
+    </script>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const slider = document.getElementById("pageSlider");
+            const minVal = document.getElementById("minPageVal");
+            const maxVal = document.getElementById("maxPageVal");
+            const minInput = document.getElementById("minPages");
+            const maxInput = document.getElementById("maxPages");
+
+            noUiSlider.create(slider, {
+                start: [@Model.MinPages, @Model.MaxPages],
+                connect: true,
+                step: 10,
+                range: {
+                    'min': 20,
+                    'max': 5000
+                }
+            });
+
+            slider.noUiSlider.on("update", function (values, handle) {
+                const min = Math.round(values[0]);
+                const max = Math.round(values[1]);
+                minVal.textContent = min;
+                maxVal.textContent = max;
+                minInput.value = min;
+                maxInput.value = max;
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const maxLength = 50; // حداکثر تعداد کاراکتر
+
+            document.querySelectorAll('select.form-select').forEach(select => {
+                select.querySelectorAll('option').forEach(option => {
+                    if(option.text.length > maxLength) {
+                        option.text = option.text.substring(0, maxLength - 3) + '...';
+                    }
+                });
+            });
+        });
+    </script>
+
+
+}

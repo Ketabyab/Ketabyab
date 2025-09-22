@@ -1,0 +1,20 @@
+﻿<div class="hero-section text-white text-center">
+    <div class="container">
+        <h1>کتاب‌یاب، مسیر سریع تا دنیای دانایی</h1>
+        <p class="lead">به آسانی در بین هزاران کتاب جست‌وجو و انتخاب کن</p>
+        <div class="search-bar input-group mt-4 justify-content-center"
+             id="searchBar">
+            <button type="button"
+                    onclick="window.location.href='@Url.Action("Index", "Books")'"
+                    id="toggleAdvancedSearch"
+                    class="btn btn-lg">
+                جستجوی پیشرفته
+            </button>
+        </div>
+    </div>
+</div>
+
+@* <!-- دکمه جستجوی پیشرفته -->
+<section>
+    <partial name="partials/_PartialAdvancedSearch" />
+</section> *@

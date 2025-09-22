@@ -1,0 +1,230 @@
+﻿@model Ketabyab.Models.HomeViewModel
+@{
+    ViewData["Title"] = "Index";
+}
+
+<!-- دکمه جستجوی پیشرفته -->
+<section>
+    <partial name="partials/_PartialAdvancedSearch" />
+</section>
+
+
+<!-- دسته‌بندی‌ها -->
+<section class="container mt-5" id="category">
+    <partial name="partials/_PartialCategory" />
+
+</section>
+
+<!-- Book Carousel Section -->
+<!-- جدیدترین کتاب ها-->
+<section class="container mt-5" id="new-book">
+    <h2 class="section-title">جدیدترین کتاب‌ها</h2>
+    <div class="book-carousel position-relative">
+        <button class="carousel-btn left" onclick="scrollCarousel(-1)">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+        <div class="book-cards" id="bookCards">
+            @foreach (var book in Model.LatestBooks)
+            {
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden position-relative h-100 w-100">
+                        <button class="btn btn-light rounded-circle position-absolute top-0 end-0 m-2 favorite-btn" data-book-id="@book.OpenLibraryId">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                        <img src="@(string.IsNullOrEmpty(book.CoverImage) ? Url.Content("~/assets/placeholder-cover.jpg") : book.CoverImage)"
+                             class="card-img-top"
+                             alt="@book.Title" />
+
+                        <div class="p-3 bg-white d-flex flex-column">
+                            <h6 class="fw-bold text-dark mb-1">@book.Title</h6>
+                            <div class="mb-2">
+                                <span class="text-warning"> ★★★★☆ </span>
+                                <span class="small text-muted">(4.2)</span>
+                            </div>
+
+                            <div class="mt-auto d-grid">
+                                <!-- ارسال query به صفحه جزئیات -->
+                                <a asp-controller="Books"
+                                   asp-action="Details"
+                                   asp-route-id="@book.Id"
+                                   class="btn rounded-pill px-4 backColor">جزئیات</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <button class="carousel-btn right" onclick="scrollCarousel(1)">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+    </div>
+
+</section>
+
+<!-- کتاب‌های محبوب هفته -->
+<section class="container mt-5" id="popular-book">
+    <h2 class="section-title">کتاب‌های محبوب هفته</h2>
+    <div class="book-carousel position-relative">
+        <button class="carousel-btn left"
+                onclick="scrollCarouselForPopular(-1)">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+        <div class="book-cards d-flex overflow-auto pb-3" id="PopularBookCards">
+            <!-- کارت کتاب -->
+            @foreach (var book in Model.RandomBooks)
+            {
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden position-relative h-100 w-100">
+                        <button class="btn btn-light rounded-circle position-absolute top-0 end-0 m-2 favorite-btn" data-book-id="@book.OpenLibraryId">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                        <img src="@(string.IsNullOrEmpty(book.CoverImage) ? Url.Content("~/assets/placeholder-cover.jpg") : book.CoverImage)"
+                             class="card-img-top"
+                             alt="@book.Title" />
+
+                        <div class="p-3 bg-white d-flex flex-column">
+                            <h6 class="fw-bold text-dark mb-1">@book.Title</h6>
+                            <div class="mb-2">
+                                <span class="text-warning"> ★★★★☆ </span>
+                                <span class="small text-muted">(4.2)</span>
+                            </div>
+                            <div class="mt-auto d-grid">
+                                <!-- ارسال query به صفحه جزئیات -->
+                                <a asp-controller="Books"
+                                   asp-action="Details"
+                                   asp-route-id="@book.Id"
+                                   class="btn rounded-pill px-4 backColor">جزئیات</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            }
+            <!------------------------------------------------------------------>
+        </div>
+        <button class="carousel-btn right"
+                onclick="scrollCarouselForPopular(1)">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+    </div>
+</section>
+
+<!-- نویسندگان محبوب -->
+<section class="container mt-5" id="popular-authors">
+    <h2 class="section-title">نویسندگان محبوب</h2>
+    <div class="book-carousel position-relative">
+        <button class="carousel-btn left" onclick="authorsScrollCarousel(-1)">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+        <div class="author-card d-flex overflow-auto pb-3" id="popularAuthors">
+            <partial name="partials/_PartialAuthorCard" />
+            <partial name="partials/_PartialAuthorCard" />
+            <partial name="partials/_PartialAuthorCard" />
+            <partial name="partials/_PartialAuthorCard" />
+            <partial name="partials/_PartialAuthorCard" />
+            <partial name="partials/_PartialAuthorCard" />
+            <partial name="partials/_PartialAuthorCard" />
+            <partial name="partials/_PartialAuthorCard" />
+        </div>
+        <button class="carousel-btn right" onclick="authorsScrollCarousel(1)">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+    </div>
+</section>
+
+<!-- بلاگ و مقالات -->
+<section class="container mt-5" id="article-blog">
+    <partial name="partials/_PartialArticle" />
+
+</section>
+
+
+@section Scripts {
+    <script>
+        // گرفتن AntiForgeryToken
+        function getAntiForgeryToken() {
+            const el = document.querySelector('input[name="__RequestVerificationToken"]');
+            return el ? el.value : '';
+        }
+
+        document.querySelectorAll('.favorite-btn').forEach(btn => {
+            btn.addEventListener('click', async function (e) {
+                e.preventDefault();
+
+                const icon = this.querySelector("i");
+                const bookId = this.getAttribute("data-book-id");
+                if (!bookId) return;
+
+                const isFavorited = icon.classList.contains("bi-heart-fill"); // وضعیت فعلی
+
+                // تغییر سریع UI
+                if (isFavorited) {
+                    // اگر قبلا توی علاقمندی بوده → برداشتن قلب قرمز
+                    icon.classList.remove("bi-heart-fill", "text-danger");
+                    icon.classList.add("bi-heart");
+                } else {
+                    // اگر نبوده → قرمز کردن قلب
+                    icon.classList.remove("bi-heart");
+                    icon.classList.add("bi-heart-fill", "text-danger");
+                }
+
+                const token = getAntiForgeryToken();
+                const body = new URLSearchParams();
+                body.append('bookId', bookId);
+
+                try {
+                    const response = await fetch(isFavorited ? '/Favorites/Remove' : '/Favorites/Add', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+                            'RequestVerificationToken': token,
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        body: body.toString(),
+                        credentials: 'same-origin'
+                    });
+
+                    let data;
+                    try {
+                        data = await response.json();
+                    } catch (err) {
+                        data = null;
+                    }
+
+                    // اگر کاربر لاگین نیست → ریدایرکت به صفحه ورود
+                    if (data && data.redirect) {
+                        window.location.href = data.redirect;
+                        return;
+                    }
+
+                    // موفقیت → همون تغییر UI بمونه
+                    if (data && data.success) {
+                        return;
+                    }
+
+                    // خطا → برگردوندن وضعیت UI
+                    if (isFavorited) {
+                        icon.classList.remove("bi-heart");
+                        icon.classList.add("bi-heart-fill", "text-danger");
+                    } else {
+                        icon.classList.remove("bi-heart-fill", "text-danger");
+                        icon.classList.add("bi-heart");
+                    }
+                    alert(data?.message ?? "خطا در بروزرسانی علاقه‌مندی.");
+                } catch (err) {
+                    console.error("خطا در بروزرسانی علاقه‌مندی:", err);
+                    // برگردوندن وضعیت
+                    if (isFavorited) {
+                        icon.classList.remove("bi-heart");
+                        icon.classList.add("bi-heart-fill", "text-danger");
+                    } else {
+                        icon.classList.remove("bi-heart-fill", "text-danger");
+                        icon.classList.add("bi-heart");
+                    }
+                    alert("خطا در ارتباط با سرور. دوباره تلاش کنید.");
+                }
+            });
+        });
+    </script>
+}

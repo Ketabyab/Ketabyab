@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "ورود";
+}
+
+<div class=" login-container">
+    <h2 class="login-title">ورود به حساب</h2>
+
+    <form asp-controller="Account" asp-action="Login" method="post" class="login-form">
+        <div class="form-group">
+            <label for="loginEmail">ایمیل</label>
+            <input id="loginEmail" type="email" name="email" class="form-control" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group password-group">
+            <label for="loginPassword">رمز عبور</label>
+            <div class="password-wrapper">
+                <input id="loginPassword" type="password" name="password" class="form-control" placeholder="********" required />
+                <button type="button" id="toggleLoginPw" class="toggle-btn" aria-label="نمایش رمز">👁</button>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-login mt-3">ورود</button>
+
+        @if (ViewBag.Error != null)
+        {
+            <p class="error-msg">@ViewBag.Error</p>
+        }
+    </form>
+
+    <div class="register-link">
+        <p>
+            حساب ندارید؟
+            <a asp-controller="Account" asp-action="Register">حساب بسازید</a>
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // نمایش/مخفی کردن رمز عبور با آیکن‌ها
+        document.getElementById("toggleLoginPw").addEventListener("click", function () {
+            const pwField = document.getElementById("loginPassword");
+            pwField.type = pwField.type === "password" ? "text" : "password";
+            this.textContent = pwField.type === "password" ? "👁" : "🙈";
+        });
+    </script>
+}

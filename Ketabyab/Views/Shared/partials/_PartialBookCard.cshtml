@@ -1,0 +1,62 @@
+﻿
+<!----------------------Book Card------------------------->
+ <div class="card border-0 shadow-sm rounded-4 overflow-hidden position-relative"
+     style="width: 18rem">
+    <button class="btn btn-light rounded-circle position-absolute top-0 end-0 m-2 favorite-btn">
+        <i class="bi bi-heart"></i>
+    </button>
+    <img src="~/assets/Pictures/نازنین-فئودور داستایفسکی.jpg"
+         class="img-fluid"
+         alt="Book" />
+    <div class="p-3 bg-white">
+        <h6 class="fw-bold text-dark mb-1">کتاب: نازنین</h6>
+        <p class="text-muted mb-1 small">نویسنده: فئودور داستایفسکی</p>
+        <div class="mb-2">
+            <span class="text-warning"> ★★★★☆ </span>
+            <span class="small text-muted">(4.2)</span>
+        </div>
+        <div class="d-grid">
+            <button class="btn btn-outline-primary rounded-pill">
+                مشاهده جزئیات
+            </button>
+        </div>
+    </div>
+</div> 
+<!-------------------------------------------------------------->
+@* <!-- Book Carousel Section -->
+<!-- جدیدترین کتاب ها-->
+<section class="container mt-5" id="new-book">
+    <h2 class="section-title">جدیدترین کتاب‌ها</h2>
+    <div class="book-carousel position-relative">
+        <button class="carousel-btn left" onclick="scrollCarousel(-1)">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+        <div class="book-cards" id="bookCards">
+            <partial name="partials/_PartialBookCard" />
+        </div>
+        <button class="carousel-btn right" onclick="scrollCarousel(1)">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+    </div>
+
+</section>
+
+<!-- کتاب‌های محبوب هفته -->
+<section class="container mt-5" id="popular-book">
+    <h2 class="section-title">کتاب‌های محبوب هفته</h2>
+    <div class="book-carousel position-relative">
+        <button class="carousel-btn left"
+                onclick="scrollCarouselForPopular(-1)">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+        <div class="book-cards d-flex overflow-auto pb-3" id="PopularBookCards">
+            <!-- کارت کتاب -->
+            <partial name="partials/_PartialBookCard" />
+            <!------------------------------------------------------------------>
+        </div>
+        <button class="carousel-btn right"
+                onclick="scrollCarouselForPopular(1)">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+    </div>
+</section> *@

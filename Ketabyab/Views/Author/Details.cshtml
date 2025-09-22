@@ -1,0 +1,83 @@
+﻿@model Ketabyab.Models.ViewModels.AuthorViewModel
+@{
+    ViewData["Title"] = "نویسنده: " + Model.Name;
+}
+
+<div class="container my-5">
+    <div class="row">
+        <!-- ستون چپ: عکس + اطلاعات کلی -->
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm border-0 rounded-3 mb-3 text-center">
+                @if (!string.IsNullOrEmpty(Model.PhotoUrl))
+                {
+                    <img src="@Model.PhotoUrl" class="img-fluid rounded-circle my-3" alt="@Model.Name" style="width:150px; height:150px; object-fit:cover;" />
+                }
+                <div class="card-body">
+                    <h5 class="fw-bold">@Model.Name</h5>
+                    @if (!string.IsNullOrEmpty(Model.BirthDate) || !string.IsNullOrEmpty(Model.DeathDate))
+                    {
+                        <p class="text-muted">
+                            @Model.BirthDate
+                            @if (!string.IsNullOrEmpty(Model.DeathDate))
+                            {
+                                <span> – @Model.DeathDate</span>
+                            }
+                        </p>
+                    }
+                    @if (Model.WorkCount.HasValue)
+                    {
+                        <p><strong>تعداد آثار:</strong> @Model.WorkCount</p>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.TopWork))
+                    {
+                        <p><strong>معروف‌ترین اثر:</strong> @Model.TopWork</p>
+                    }
+                </div>
+            </div>
+
+            @if (Model.TopSubjects.Any())
+            {
+                <div class="card shadow-sm border-0 rounded-3">
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-3">📂 موضوعات برتر</h5>
+                        <ul class="list-unstyled">
+                            @foreach (var subj in Model.TopSubjects)
+                            {
+                                <li class="mb-1">• @subj</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- ستون راست: بیوگرافی + آثار -->
+        <div class="col-md-9">
+            @if (!string.IsNullOrEmpty(Model.Bio))
+            {
+                <div class="card mb-4 p-3 shadow-sm">
+                    <h5 class="fw-bold">👤 دربارهٔ نویسنده</h5>
+                    <p>@Html.Raw(Model.Bio)</p>
+                </div>
+            }
+
+            <h5 class="fw-bold mb-3">📚 آثار</h5>
+            <div class="row g-3">
+                @foreach (var work in Model.Works)
+                {
+                    <div class="col-md-3 col-sm-6">
+                        <div class="card h-100 shadow-sm border-0 rounded-3">
+                            <img src="@(string.IsNullOrEmpty(work.CoverImage) ? Url.Content("~/assets/placeholder-cover.jpg") : work.CoverImage)"
+                                 class="card-img-top rounded-top-3"
+                                 style="height:200px; object-fit:cover;" />
+                            <div class="card-body d-flex flex-column">
+                                <h6 class="fw-bold text-truncate">@work.Title</h6>
+                                <p class="small text-muted">@work.PublisherName</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

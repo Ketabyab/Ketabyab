@@ -1,0 +1,1112 @@
+body {
+    overflow-x: hidden;
+    font-family: Vazirmatn, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.colorForText {
+    color: #1F2F6B;
+}
+.backColor {
+    background-color: #1F2F6B;
+    color: #fff;
+}
+    .backColor:hover {
+        background-color: #0D6EFD;
+    }
+    .top-header {
+        width: 100%;
+        padding: 10px 20px;
+        background: linear-gradient(to right, #3b3b98, #182c61);
+        z-index: 10;
+        color: #fff;
+    }
+
+.top-left-header {
+    gap: 15px;
+}
+
+.logo-img {
+    max-width: 130px;
+}
+
+.register {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+    padding: 5px 10px;
+}
+
+    .register a {
+        color: #fff;
+        background: none;
+        border: none;
+        margin: 0 5px;
+    }
+
+.hero-section {
+    background: linear-gradient(180deg, #0d6efd 25%, #88b7ff 50%, #c5fff4 75%, #8bffa8 100%);
+    color: #fff;
+    padding: 100px 0;
+    text-align: center;
+}
+
+    .hero-section h1 {
+        font-size: 2.8rem;
+        font-weight: bold;
+    }
+
+
+.search-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.top-header-search-box {
+    width: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.5s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 18px;
+    padding: 5px 10px;
+}
+
+    .top-header-search-box.show {
+        width: 300px;
+        opacity: 1;
+        background-color: rgba(0, 0, 0, 0.4);
+        color: #fff;
+    }
+
+.top-submit-search {
+    background-color: rgba(0, 0, 0, 0.4);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 25px;
+}
+
+/* هدر موبایل */
+.mobile-header {
+    background: linear-gradient(to right, #3b3b98, #182c61);
+    color: #fff;
+    padding: 10px 15px;
+}
+
+    .mobile-header .logo-img {
+        max-width: 90px;
+    }
+
+    .mobile-header .btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: #fff;
+    }
+
+    .mobile-header .register a {
+        display: block;
+        margin: 5px 0;
+        color: #fff;
+    }
+.searchFormMobileColor {
+    background-color: rgba(180, 250, 250, 0.2);
+    color: #fff;
+}
+
+
+.advc-srch-background {
+    background: #cf0e0e;
+    background: linear-gradient(90deg, rgba(207, 14, 14, 1) 0%, rgba(0, 0, 0, 1) 100%);
+    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19);
+}
+
+.advanced-search-section {
+    direction: rtl;
+    background-blend-mode: soft-light;
+    display: none;
+}
+
+#advancedSearchForm {
+    direction: rtl;
+}
+
+#pageSlider {
+    margin-top: 10px;
+}
+
+.btn-favorite {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+    .btn-favorite .fa-heart {
+        transition: color 0.3s ease;
+    }
+
+.noUi-target {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    height: 15px;
+}
+
+.noUi-connect {
+    background: #9416b7;
+}
+
+.noUi-handle {
+    background: #fff;
+    border: 2px solid #9416b7;
+    height: 18px;
+    width: 18px;
+    top: -5px;
+    border-radius: 50%;
+}
+
+.subject-badge {
+    background-color: #1F2F6B;
+    color: #fff;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+    .subject-badge:hover {
+        background-color: #162352;
+        text-decoration: none;
+        color: #fff;
+    }
+
+.form-label {
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: right;
+    display: block;
+}
+
+.form-select {
+    font-size: 0.95rem;
+    border-radius: 5px;
+    text-align: right;
+    direction: rtl;
+    width: 200px
+}
+
+select {
+    direction: rtl;
+}
+
+.form-select option {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.category-card {
+    background-color: #f8f9fa;
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+}
+
+    .category-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        background-color: #ffffff;
+    }
+
+    .category-card i {
+        transition: transform 0.3s;
+    }
+
+    .category-card:hover i {
+        transform: scale(1.2);
+    }
+
+.search-bar {
+    max-width: 600px;
+    margin: 30px auto 0;
+}
+
+#toggleAdvancedSearch {
+    background-color: #8c9dff;
+    border: none;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0d6efd;
+    border-right: 4px solid #0d6efd;
+    padding-right: 10px;
+    margin-bottom: 20px;
+}
+
+.book-carousel {
+    position: relative;
+}
+
+.author-card {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 1rem;
+}
+
+    .author-card::-webkit-scrollbar {
+        display: none;
+    }
+
+.book-cards {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 1rem;
+}
+
+    .book-cards::-webkit-scrollbar {
+        display: none; /* مخفی کردن اسکرول‌بار */
+    }
+
+.book-card {
+    width: 260px;
+    border-radius: 18px;
+    background-color: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-family: "Vazirmatn", "IRANSans", sans-serif;
+    position: relative;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+    .book-card img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        border-bottom: 1px solid #eee;
+    }
+
+    .book-card .favorite-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 2;
+    }
+
+    .book-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+.card {
+    min-width: 200px;
+    border: none;
+    flex-shrink: 0;
+    transition: all 0.3s ease-in-out;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+.card-img-top {
+    height: 400px;
+    object-fit: cover;
+    width: 100%
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: none;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+    .carousel-btn.right {
+        left: -20px;
+    }
+
+    .carousel-btn.left {
+        right: -20px;
+    }
+
+.book-meta {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #0d6efd;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+.favorite-btn {
+    z-index: 2;
+}
+
+    .favorite-btn:hover {
+        background: #f44336;
+        color: #fff;
+    }
+
+.book-content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.book-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+}
+
+
+.authors-img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover
+}
+
+.book-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    direction: ltr;
+}
+
+.rating-number {
+    font-size: 14px;
+    color: #333;
+}
+
+.stars i {
+    color: #ffc107;
+    font-size: 16px;
+}
+
+.details-btn {
+    background-color: #fff;
+    color: #007bff;
+    border: 1px solid #007bff;
+    border-radius: 999px;
+    padding: 8px 0;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    width: 100%;
+}
+
+    .details-btn:hover {
+        background-color: #007bff;
+        color: #fff;
+    }
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.footer {
+    background: linear-gradient(to right, #3b3b98, #182c61);
+    border-top: 4px solid #00d2ff;
+    font-family: "Vazirmatn", sans-serif;
+    padding-bottom: 2rem;
+}
+
+    .footer a {
+        color: #ffffff;
+        transition: opacity 0.3s ease;
+    }
+
+        .footer a:hover {
+            opacity: 0.75;
+        }
+
+    .footer i {
+        font-size: 1.3rem;
+    }
+
+/*-----------------------------------------------*/
+
+
+/* ------------------- Login Page Styles ------------------- */
+.login-container {
+    max-width: 400px;
+    margin: 60px auto;
+    padding: 2rem;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    direction: rtl;
+}
+
+.login-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #182c61; /* هماهنگ با هدر */
+}
+
+.login-form .form-group {
+    margin-bottom: 1rem;
+}
+
+.login-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.login-form .form-control {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .login-form .form-control:focus {
+        border-color: #3b3b98;
+        box-shadow: 0 0 5px rgba(59, 59, 152, 0.3);
+        outline: none;
+    }
+
+.password-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.toggle-btn {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    margin-right: 8px;
+    color: #555;
+    transition: color 0.3s ease;
+}
+
+    .toggle-btn:hover {
+        color: #182c61;
+    }
+
+.btn-login {
+    width: 100%;
+    background: linear-gradient(to right, #3b3b98, #182c61);
+    color: #fff;
+    padding: 0.7rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+    .btn-login:hover {
+        background: linear-gradient(to right, #182c61, #3b3b98);
+    }
+
+.error-msg {
+    color: #d9534f;
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 1.2rem;
+    font-size: 0.95rem;
+}
+
+    .register-link a {
+        color: #3b3b98;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+        .register-link a:hover {
+            color: #182c61;
+            text-decoration: underline;
+        }
+
+ریسپانسیو برای موبایل
+@media (max-width: 480px) {
+    .login-container
+
+{
+    margin: 30px 15px;
+    padding: 1.5rem;
+}
+
+}
+
+
+
+
+/* ---------- Register Page Styles ---------- */
+.register-layout {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    max-width: 1100px;
+    height: 600px;
+    margin: 40px auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    background: #fff;
+    direction: rtl;
+}
+
+/* پنل‌های عمومی داخل صفحه ثبت‌نام */
+.panel {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    padding: 2rem;
+    flex: 1;
+    min-width: 300px;
+}
+
+.hero h1 {
+    font-size: 1.8rem;
+    color: #182c61;
+    margin-bottom: 1rem;
+}
+
+.hero .lead {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+}
+
+    .logo .mark {
+        background: linear-gradient(to bottom right, #3b3b98, #182c61);
+        color: #fff;
+        font-size: 1.3rem;
+        font-weight: bold;
+        padding: 8px 12px;
+        border-radius: 8px;
+    }
+
+.form-wrap form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.field label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.field .form-control {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .field .form-control:focus {
+        border-color: #3b3b98;
+        box-shadow: 0 0 5px rgba(59, 59, 152, 0.3);
+        outline: none;
+    }
+
+.btn-show {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.3rem;
+    color: #555;
+    transition: color 0.3s ease;
+}
+
+    .btn-show:hover {
+        color: #182c61;
+    }
+
+.pw-meter {
+    width: 100%;
+    height: 6px;
+    background: #eee;
+    border-radius: 4px;
+    margin-top: 6px;
+    overflow: hidden;
+}
+
+    .pw-meter i {
+        display: block;
+        height: 100%;
+        width: 0%;
+        transition: width 0.3s ease;
+    }
+
+.strength-weak {
+    background-color: #e74c3c;
+}
+
+.strength-med {
+    background-color: #f1c40f;
+}
+
+.strength-good {
+    background-color: #27ae60;
+}
+
+.submit-btn {
+    background: linear-gradient(to right, #3b3b98, #182c61);
+    color: #fff;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+    .submit-btn:hover {
+        background: linear-gradient(to right, #182c61, #3b3b98);
+    }
+
+.link {
+    color: #3b3b98;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+    .link:hover {
+        color: #182c61;
+        text-decoration: underline;
+    }
+
+.small.muted {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.register-image {
+    flex: 1;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .register-image img {
+        width: 100%;
+        object-fit: cover;
+    }
+
+.form-wrap {
+    flex: 1;
+    padding: 2rem;
+    background: #fff;
+}
+
+/* ریسپانسیو مخصوص صفحه ثبت‌نام */
+@media (max-width: 768px) {
+    .register-layout {
+        flex-direction: column;
+        padding: 0 1rem;
+    }
+
+    .register-image {
+        height: 200px; /* ارتفاع ثابت برای عکس در موبایل */
+    }
+}
+
+
+
+
+
+/*  صفحه پروفایل*/
+
+.profile-page {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg,#f0f4ff,#fafafa);
+    direction: rtl;
+}
+
+.profile-container {
+    max-width: 900px;
+    width: 100%;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    padding: 2rem;
+}
+
+/* هدر پروفایل */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.avatar {
+    background: linear-gradient(135deg,#3b3b98,#182c61);
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.user-details h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #182c61;
+}
+
+.user-details p {
+    margin: 4px 0 0;
+    color: #555;
+    font-size: 1rem;
+}
+
+/* علاقه‌مندی‌ها */
+.favorites-section {
+    margin-bottom: 30px;
+}
+
+    .favorites-section h3 {
+        font-size: 1.3rem;
+        color: #3b3b98;
+        margin-bottom: 10px;
+    }
+
+.muted {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(150px,1fr));
+    gap: 15px;
+}
+
+.book-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    color: #333;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease;
+}
+
+    .book-card:hover {
+        transform: translateY(-3px);
+    }
+
+/* تنظیمات */
+.settings-section {
+    margin-bottom: 30px;
+    position: relative;
+}
+
+    .settings-section h3 {
+        font-size: 1.4rem;
+        color: #3b3b98;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+.edit-icon {
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+    .edit-icon:hover {
+        color: #182c61;
+        transform: scale(1.2);
+    }
+
+.settings-form {
+    margin-top: 15px;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+    .settings-form .form-group {
+        margin-bottom: 15px;
+    }
+
+    .settings-form label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #333;
+    }
+
+    .settings-form input {
+        width: 100%;
+        padding: 0.6rem 0.8rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .settings-form input:focus {
+            border-color: #3b3b98;
+            box-shadow: 0 0 5px rgba(59,59,152,0.3);
+            outline: none;
+        }
+
+.btn-save {
+    display: inline-block;
+    margin-top: 10px;
+    background: linear-gradient(to right,#3b3b98,#182c61);
+    color: #fff;
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    .btn-save:hover {
+        background: linear-gradient(to right,#182c61,#3b3b98);
+        transform: translateY(-2px);
+    }
+
+
+/* دکمه خروج */
+.profile-actions {
+    text-align: center;
+}
+
+.btn-logout {
+    display: inline-block;
+    margin-top: 10px;
+    background: linear-gradient(to right,#d9534f,#c9302c);
+    color: #fff;
+    padding: 0.7rem 1.5rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+    .btn-logout:hover {
+        background: linear-gradient(to right,#c9302c,#d9534f);
+        transform: translateY(-2px);
+    }
+
+
+
+
+    /* بخش کامنت‌ها */
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.comment-card {
+    background: #ffffff;
+    border: 1px solid #eaeaea;
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.comment-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .6rem;
+}
+
+.comment-user {
+    font-weight: 600;
+    color: #1F2F6B;
+}
+
+.comment-date {
+    font-size: 0.8rem;
+    color: #888;
+    margin-right: .5rem;
+}
+
+.comment-text {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* فرم نظر */
+.comment-form {
+    background: #f9f9ff;
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+
+/* پیام ورود */
+.login-hint {
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #d9534f;
+}
+
+.login-hint a {
+    color: #0077b6;
+    text-decoration: none;
+    font-weight: 700;
+    }
+
+.login-hint a:hover {
+    text-decoration: underline;
+}
+
+/* ================= ریسپانسیو ================= */
+@media (max-width: 768px) {
+    .register-layout {
+        flex-direction: column; /* عکس و فرم زیر هم بیان */
+        height: auto;
+    }
+
+    .register-image {
+        display: none;
+    }
+
+        .register-image img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+
+    .form-wrap {
+        padding: 20px;
+    }
+
+        .form-wrap form {
+            font-size: 14px; /* متن‌ها کوچیک‌تر */
+        }
+
+        .form-wrap label {
+            font-size: 13px;
+        }
+
+    .submit-btn {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+/* موبایل خیلی کوچک (مثلاً آیفون SE و مشابه) */
+@media (max-width: 480px) {
+    .register-layout {
+        margin: 20px 10px; /* فاصله اطراف فرم */
+    }
+
+    .form-wrap {
+        padding: 15px;
+    }
+
+        .form-wrap form {
+            font-size: 13px;
+        }
+
+        .form-wrap label {
+            font-size: 12px;
+        }
+
+    .submit-btn {
+        font-size: 13px;
+        padding: 7px;
+    }
+}

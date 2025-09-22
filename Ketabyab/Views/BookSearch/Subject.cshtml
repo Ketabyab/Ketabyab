@@ -1,0 +1,149 @@
+﻿@model Ketabyab.Models.ViewModels.SubjectBooksViewModel
+
+@{
+    ViewData["Title"] = "کتاب‌های موضوع: " + Model.Subject;
+}
+
+<h2 class="mb-4">
+    دسته ‌بندی‌
+    <span class="text-primary">«@Model.Subject»</span>
+</h2>
+
+@if (Model.Books == null || !Model.Books.Any())
+{
+    <p>کتابی یافت نشد.</p>
+}
+else
+{
+    <div class="row g-4 m-3">
+        @foreach (var book in Model.Books)
+        {
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden position-relative h-100 w-100">
+                    <!-- دکمه علاقه‌مندی -->
+                    <button class="btn btn-light rounded-circle position-absolute top-0 end-0 m-2 favorite-btn" data-book-id="@book.OpenLibraryId">
+                        <i class="bi bi-heart"></i>
+                    </button>
+
+                    <!-- تصویر کتاب -->
+                    <img src="@book.CoverImage"
+                         class="card-img-top"
+                         alt="@book.Title" />
+
+                    <div class="p-3 bg-white d-flex flex-column">
+                        <!-- عنوان کتاب -->
+                        <h6 class="fw-bold text-dark mb-1">@book.Title</h6>
+
+                        <!-- نویسنده -->
+                        <p class="text-muted mb-1 small">
+                            <strong>نویسنده:</strong> @book.AuthorName
+                        </p>
+
+                        <!-- امتیاز فرضی -->
+                        <div class="mb-2">
+                            <span class="text-warning"> ★★★★☆ </span>
+                            <span class="small text-muted">(4.2)</span>
+                        </div>
+
+                        <!-- دکمه جزئیات -->
+                        <div class="mt-auto d-grid">
+                            <a asp-controller="BookSearch"
+                               asp-action="Details"
+                               asp-route-workKey="@book.OpenLibraryId"
+                               class="btn rounded-pill px-4 backColor">جزئیات</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script>
+        // گرفتن AntiForgeryToken
+        function getAntiForgeryToken() {
+            const el = document.querySelector('input[name="__RequestVerificationToken"]');
+            return el ? el.value : '';
+        }
+
+        document.querySelectorAll('.favorite-btn').forEach(btn => {
+            btn.addEventListener('click', async function (e) {
+                e.preventDefault();
+
+                const icon = this.querySelector("i");
+                const bookId = this.getAttribute("data-book-id");
+                if (!bookId) return;
+
+                const isFavorited = icon.classList.contains("bi-heart-fill"); // وضعیت فعلی
+
+                // تغییر سریع UI
+                if (isFavorited) {
+                    // اگر قبلا توی علاقمندی بوده → برداشتن قلب قرمز
+                    icon.classList.remove("bi-heart-fill", "text-danger");
+                    icon.classList.add("bi-heart");
+                } else {
+                    // اگر نبوده → قرمز کردن قلب
+                    icon.classList.remove("bi-heart");
+                    icon.classList.add("bi-heart-fill", "text-danger");
+                }
+
+                const token = getAntiForgeryToken();
+                const body = new URLSearchParams();
+                body.append('bookId', bookId);
+
+                try {
+                    const response = await fetch(isFavorited ? '/Favorites/Remove' : '/Favorites/Add', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+                            'RequestVerificationToken': token,
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        body: body.toString(),
+                        credentials: 'same-origin'
+                    });
+
+                    let data;
+                    try {
+                        data = await response.json();
+                    } catch (err) {
+                        data = null;
+                    }
+
+                    // اگر کاربر لاگین نیست → ریدایرکت به صفحه ورود
+                    if (data && data.redirect) {
+                        window.location.href = data.redirect;
+                        return;
+                    }
+
+                    // موفقیت → همون تغییر UI بمونه
+                    if (data && data.success) {
+                        return;
+                    }
+
+                    // خطا → برگردوندن وضعیت UI
+                    if (isFavorited) {
+                        icon.classList.remove("bi-heart");
+                        icon.classList.add("bi-heart-fill", "text-danger");
+                    } else {
+                        icon.classList.remove("bi-heart-fill", "text-danger");
+                        icon.classList.add("bi-heart");
+                    }
+                    alert(data?.message ?? "خطا در بروزرسانی علاقه‌مندی.");
+                } catch (err) {
+                    console.error("خطا در بروزرسانی علاقه‌مندی:", err);
+                    // برگردوندن وضعیت
+                    if (isFavorited) {
+                        icon.classList.remove("bi-heart");
+                        icon.classList.add("bi-heart-fill", "text-danger");
+                    } else {
+                        icon.classList.remove("bi-heart-fill", "text-danger");
+                        icon.classList.add("bi-heart");
+                    }
+                    alert("خطا در ارتباط با سرور. دوباره تلاش کنید.");
+                }
+            });
+        });
+    </script>
+}

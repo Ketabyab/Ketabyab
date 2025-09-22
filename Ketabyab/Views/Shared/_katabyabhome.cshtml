@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <partial name="partials/_PartialHead" />
+</head>
+
+<body>
+    @Html.AntiForgeryToken()
+    <!-- هدر نو بار -->
+    <header>
+        <partial name="partials/_PartialNavBar" />
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-5 pt-5 text-white">
+        <partial name="partials/_PartialFooter" />
+    </footer>
+
+    <!-- دکمه بازگشت به بالا -->
+    <button onclick="scrollToTop()" class="back-to-top" title="برگشت به بالا">
+        <i class="bi bi-chevron-up"></i>
+    </button>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

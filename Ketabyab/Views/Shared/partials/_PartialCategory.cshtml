@@ -1,0 +1,63 @@
+﻿<h2 class="section-title">دسته‌بندی‌ها</h2>
+<div class="row g-3 justify-content-center">
+
+    <!-- رمان -->
+    <div class="col-6 col-sm-4 col-md-2">
+        <a asp-controller="BookSearch" asp-action="Subject" asp-route-subject="Novel,Fiction,Fantasy, Romance, Horror, Thriller, Humor" class="text-decoration-none">
+            <div class="category-card text-center py-4 px-2">
+                <i class="bi bi-book fs-1 text-danger mb-2"></i>
+                <h6 class="fw-semibold text-dark">رمان</h6>
+            </div>
+        </a>
+    </div>
+
+    <!-- هنر (شعر) -->
+    <div class="col-6 col-sm-4 col-md-2">
+        <a asp-controller="BookSearch" asp-action="Subject" asp-route-subject="Poetry,Greek poetry,Italian poetry" class="text-decoration-none">
+            <div class="category-card text-center py-4 px-2">
+                <i class="bi bi-pen fs-1 text-primary mb-2"></i>
+                <h6 class="fw-semibold text-dark">هنر</h6>
+            </div>
+        </a>
+    </div>
+
+    <!-- فلسفه -->
+    <div class="col-6 col-sm-4 col-md-2">
+        <a asp-controller="BookSearch" asp-action="Subject" asp-route-subject="Philosophy" class="text-decoration-none">
+            <div class="category-card text-center py-4 px-2">
+                <i class="bi bi-lightbulb fs-1 text-warning mb-2"></i>
+                <h6 class="fw-semibold text-dark">فلسفه</h6>
+            </div>
+        </a>
+    </div>
+
+    <!-- روان‌شناسی -->
+    <div class="col-6 col-sm-4 col-md-2">
+        <a asp-controller="BookSearch" asp-action="Subject" asp-route-subject="Psychology" class="text-decoration-none">
+            <div class="category-card text-center py-4 px-2">
+                <i class="bi bi-person-hearts fs-1 text-success mb-2"></i>
+                <h6 class="fw-semibold text-dark">روان‌شناسی</h6>
+            </div>
+        </a>
+    </div>
+
+    <!-- تاریخ -->
+    <div class="col-6 col-sm-4 col-md-2">
+        <a asp-controller="BookSearch" asp-action="Subject" asp-route-subject="History,World War II,Social Life and Customs,Archaeology" class="text-decoration-none">
+            <div class="category-card text-center py-4 px-2">
+                <i class="bi bi-hourglass-split fs-1 text-info mb-2"></i>
+                <h6 class="fw-semibold text-dark">تاریخی</h6>
+            </div>
+        </a>
+    </div>
+
+    <!-- علمی -->
+    <div class="col-6 col-sm-4 col-md-2">
+        <a asp-controller="BookSearch" asp-action="Subject" asp-route-subject="Science,Programming,English Language" class="text-decoration-none">
+            <div class="category-card text-center py-4 px-2">
+                <i class="bi bi-globe-central-south-asia fs-1 text-secondary mb-2"></i>
+                <h6 class="fw-semibold text-dark">علمی</h6>
+            </div>
+        </a>
+    </div>
+</div>

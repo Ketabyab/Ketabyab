@@ -1,0 +1,81 @@
+﻿<!-- نوار بالا برای دسکتاپ -->
+<div class="top-header container-fluid d-none d-md-block">
+    <div class="row align-items-center justify-content-between">
+        <!-- لوگو -->
+        <div class="col-auto">
+            <a href="/Home/Index">
+                <img src="~/assets/src/images/logo.png" class="logo-img" />
+            </a>
+        </div>
+
+        <!-- فرم جستجو + ورود/حساب -->
+        <div class="col-auto d-flex px-4 top-left-header">
+            <form id="searchForm" class="search-form" method="post" asp-controller="BookSearch" asp-action="Index">
+                <input type="search"
+                       placeholder="جستجو کنید..."
+                       class="top-header-search-box"
+                       id="searchInput"
+                       name="query" />
+                <button type="submit" class="top-submit-search fa fa-search"></button>
+            </form>
+
+            <div class="register">
+                @if (Context.Session.GetInt32("UserId") != null)
+                {
+                    <a asp-controller="Account" asp-action="Profile" class="btn fa fa-user-circle">
+                        <span> حساب کاربری </span>
+                    </a>
+                    <span>|</span>
+                    <a asp-controller="Account" asp-action="Logout" class="btn text-danger"> خروج </a>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="btn fa fa-sign-in">
+                        <span> ورود </span>
+                    </a>
+                    <span>|</span>
+                    <a asp-controller="Account" asp-action="Register" class="btn"> ثبت نام </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- نوار بالا برای موبایل -->
+<div class="mobile-header container-fluid d-block d-md-none">
+    <div class="row align-items-center justify-content-between">
+        <!-- لوگو -->
+        <div class="col-6">
+            <a href="/Home/Index">
+                <img src="~/assets/src/images/logo.png" class="logo-img" />
+            </a>
+        </div>
+
+        <!-- دکمه منو برای موبایل -->
+        <div class="col-6 text-end">
+            <button class="btn btn-light" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- منوی موبایل -->
+    <div class="collapse mt-2" id="mobileMenu">
+        <form id="searchFormMobile" class="search-form mb-2" method="post" asp-controller="BookSearch" asp-action="Index">
+            <input type="search" placeholder="جستجو کنید..." class="form-control searchFormMobileColor" name="query" />
+        </form>
+
+        <div class="register text-center">
+            @if (Context.Session.GetInt32("UserId") != null)
+            {
+                <a asp-controller="Account" asp-action="Profile" class="btn fa fa-user-circle"> حساب کاربری </a>
+                <a asp-controller="Account" asp-action="Logout" class="btn text-danger"> خروج </a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="btn fa fa-sign-in"> ورود </a>
+                <a asp-controller="Account" asp-action="Register" class="btn"> ثبت نام </a>
+            }
+        </div>
+    </div>
+</div>

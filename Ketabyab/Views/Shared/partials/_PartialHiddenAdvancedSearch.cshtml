@@ -1,0 +1,99 @@
+﻿<div class="container bg-light p-4 rounded-4 shadow"
+     style="max-width: 1000px">
+    <h3 class="fw-bold text-center mb-4">جستجوی پیشرفته</h3>
+    <form id="advancedSearchForm">
+        <div class="row gy-3">
+            <div class="col-md-6 col-lg-4">
+                <label class="form-label">نویسنده</label>
+                <select class="form-select" name="author">
+                    <option selected disabled>انتخاب کنید...</option>
+                    <option>فئودور داستایفسکی</option>
+                    <option>الیف شافاک</option>
+                    <option>لئو تولستوی</option>
+                    <option>پونه مقیمی</option>
+                    <option>سایر</option>
+                </select>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <label class="form-label">انتشارات</label>
+                <select class="form-select" name="publisher">
+                    <option selected disabled>انتخاب کنید...</option>
+                    <option>نشر چشمه</option>
+                    <option>نشر ماهی</option>
+                    <option>نشر نی</option>
+                    <option>نشر نگاه</option>
+                </select>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <label class="form-label">زبان کتاب</label>
+                <select class="form-select" name="language">
+                    <option selected disabled>انتخاب کنید...</option>
+                    <option>فارسی</option>
+                    <option>انگلیسی</option>
+                    <option>فرانسوی</option>
+                    <option>ترکی</option>
+                </select>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <label class="form-label">مترجم</label>
+                <select class="form-select" name="translator">
+                    <option selected disabled>انتخاب کنید...</option>
+                    <option>کاوه میرعباسی</option>
+                    <option>بهمن فرزانه</option>
+                    <option>صالح حسینی</option>
+                    <option>سایر</option>
+                </select>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <label class="form-label">دسته‌بندی</label>
+                <select class="form-select" name="category">
+                    <option selected disabled>انتخاب کنید...</option>
+                    <option>رمان</option>
+                    <option>روان‌شناسی</option>
+                    <option>تاریخ</option>
+                    <option>فلسفه</option>
+                    <option>علمی</option>
+                    <option>داستان کوتاه</option>
+                </select>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <label class="form-label">ترتیب نمایش</label>
+                <select class="form-select" name="orderBy">
+                    <option value="newest" selected>جدیدترین</option>
+                    <option value="mostViewed">پربازدیدترین</option>
+                    <option value="highestRated">بیشترین امتیاز</option>
+                    <option value="shortest">کم‌ترین صفحات</option>
+                </select>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label text-primary">محدوده تعداد صفحات</label>
+                <div id="pageSlider"></div>
+                <div class="d-flex justify-content-between mt-2 small">
+                    <span>حداکثر: <strong id="maxPageVal">2000</strong></span>
+                    <span>حداقل: <strong id="minPageVal">20</strong></span>
+                </div>
+            </div>
+
+            <div class="col-12 text-center mt-4">
+                <button type="submit"
+                        class="btn btn-danger px-5 py-2 rounded-pill shadow-sm">
+                    جستجو
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+@* <!-- جستجوی پیشرفته مخفی-->
+<section class="advanced-search-section text-end py-5"
+         id="advanced-search-section">
+    <partial name="partials/_PartialHiddenAdvancedSearch" />
+
+</section> *@

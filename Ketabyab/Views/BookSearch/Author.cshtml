@@ -1,0 +1,50 @@
+﻿@model Ketabyab.Models.ViewModels.AuthorViewModel
+@{
+    ViewData["Title"] = "نویسنده - " + Model.Name;
+}
+
+<div class="container py-4">
+    <h2>@Model.Name</h2>
+
+    <div class="row">
+        <div class="col-md-8">
+            <p><strong>تاریخ تولد:</strong> @(Model.BirthDate ?? "نامشخص")</p>
+            <p><strong>تاریخ وفات:</strong> @(Model.DeathDate ?? "—")</p>
+            <p><strong>آثار اصلی:</strong> @(Model.TopWork ?? "—")</p>
+            <p><strong>تعداد آثار:</strong> @(Model.WorkCount?.ToString() ?? "—")</p>
+            <hr />
+            <h5>بیوگرافی</h5>
+            <p>@(string.IsNullOrWhiteSpace(Model.Bio) ? "اطلاعاتی ثبت نشده." : Model.Bio)</p>
+
+            <h5 class="mt-4">موضوعات برتر</h5>
+            @if (Model.TopSubjects?.Any() == true)
+            {
+                foreach (var s in Model.TopSubjects)
+                {
+                    <span class="badge bg-secondary me-1">@s</span>
+                }
+            }
+            else
+            {
+                <div class="text-muted">بدون موضوعات</div>
+            }
+        </div>
+
+        <div class="col-md-4">
+            <h5>آثار (نمونه)</h5>
+            @if (Model.Works?.Any() == true)
+            {
+                foreach (var w in Model.Works)
+                {
+                    <div class="mb-2">
+                        <a asp-controller="BookSearch" asp-action="Details" asp-route-workKey="@w.OpenLibraryId">@w.Title</a>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-muted">آثاری یافت نشد.</div>
+            }
+        </div>
+    </div>
+</div>

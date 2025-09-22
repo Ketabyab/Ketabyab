@@ -1,0 +1,284 @@
+﻿@model Ketabyab.Models.ViewModels.BookDetailsViewModel
+
+@{
+    ViewData["Title"] = "جزئیات کتاب";
+    var searchQuery = Context.Request.Query["query"].ToString();
+}
+
+<div class="container my-5">
+    <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+        <div class="row g-0">
+            <div class="col-md-4 bg-light d-flex align-items-start mt-2 justify-content-center p-3 ">
+                <img src="@Model.CoverImage" alt="@Model.Title" class="img-fluid rounded-3 shadow-sm card-img-top" />
+            </div>
+
+            <div class="col-md-8 p-4 d-flex flex-column">
+                <h2 class="fw-bold colorForText mb-3">@Model.Title</h2>
+                <p class="text-muted">
+                    <strong>نویسنده:</strong>
+                    @if (!string.IsNullOrEmpty(Model.AuthorOpenLibraryId))
+                    {
+                        <!-- لینک به صفحه جزئیات نویسنده -->
+                        <a asp-controller="Author" asp-action="Details" asp-route-id="@Model.AuthorOpenLibraryId">
+                            @Model.AuthorName
+                        </a>
+                    }
+                    else if (!string.IsNullOrEmpty(Model.AuthorName))
+                    {
+                        <!-- fallback: جستجو با نام نویسنده -->
+                        <a asp-controller="BookSearch" asp-action="Index" asp-route-query="@Model.AuthorName">
+                            @Model.AuthorName
+                        </a>
+                    }
+                    else
+                    {
+                        <span>نامشخص</span>
+                    }
+                </p>
+                <p class="mb-1"><strong>🏢 ناشر:</strong> @Model.PublisherName</p>
+
+                @* امتیاز  *@
+                <div id="rating-section">
+                    <strong>میانگین امتیاز:</strong>
+                    <span id="avgRating">@Model.AverageRating.ToString("0.0")</span> / 5
+                </div>
+
+                <div class="star-rating"
+                     data-book-id="@Model.Id"
+                     data-logged-in="@(ViewBag.CurrentUserId != null ? "true" : "false")"
+                     data-user-rating="@Model.UserRating">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <span class="star @(i <= Model.UserRating ? "selected" : "")" data-value="@i">★</span>
+                    }
+                    <span id="hoverRating" class="ms-2 text-muted"></span>
+                </div>
+
+
+                <h5 class="class=" colorForText"">📘 معرفی:</h5>
+                <p class="text-justify">
+                    @(string.IsNullOrEmpty(Model.Description)
+                        ? "توضیحاتی برای این کتاب ثبت نشده است."
+                        : Model.Description)
+                </p>
+
+                <h4 class="fw-bold colorForText mt-4">دسته بندی ها:</h4>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mt-2">
+                    @foreach (var subject in Model.Subjects)
+                    {
+                        <li>
+                            <a asp-controller="BookSearch" asp-action="Subject" asp-route-subject="@subject"
+                               class="badge rounded-pill px-3 py-2 subject-badge">@subject</a>
+                        </li>
+                    }
+                </ul>
+
+
+                @* نمایش ارور احتمالی کامنت *@
+                @if (TempData["CommentError"] != null)
+                {
+                    <div class="alert alert-danger">@TempData["CommentError"]</div>
+                }
+
+                <hr />
+                <h4 class="fw-bold colorForText mb-3">💬 نظرات کاربران</h4>
+
+                @{
+                    var currentUserId = (int?)ViewBag.CurrentUserId;
+                    var currentUserRole = (string?)ViewBag.CurrentUserRole;
+                }
+
+                @if (Model.Comments == null || !Model.Comments.Any())
+                {
+                    <p class="text-muted">هنوز نظری ثبت نشده است.</p>
+                }
+                else
+                {
+                    <div class="comments-list">
+                        @foreach (var c in Model.Comments)
+                        {
+                            <div class="comment-card">
+                                <div class="comment-header d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="comment-user">@c.UserName</span>
+                                        <span class="comment-date">@c.CreatedAt.ToLocalTime().ToString("yyyy/MM/dd HH:mm")</span>
+                                    </div>
+                                    @if (currentUserId.HasValue && (currentUserId.Value == c.UserId || currentUserRole == "Admin"))
+                                    {
+                                        <form asp-controller="Books" asp-action="DeleteComment" method="post" class="delete-form"
+                                              onsubmit="return confirm('آیا مایل به حذف این نظر هستید؟');">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@c.Id" />
+                                            <input type="hidden" name="bookId" value="@Model.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">🗑 حذف</button>
+                                        </form>
+                                    }
+                                </div>
+                                <p class="comment-text">@c.Text</p>
+                            </div>
+                        }
+                    </div>
+                }
+
+                <hr />
+
+                @if (currentUserId == null)
+                {
+                    <p class="login-hint">
+                        برای ارسال نظر باید
+                        <a href="@Url.Action("Login", "Account", new { returnUrl = Url.Action("Details", "Books", new { id = Model.Id }) })">
+                            وارد شوید
+                        </a>.
+                    </p>
+                }
+                else
+                {
+                    <div class="comment-form">
+                        <form asp-controller="Books" asp-action="AddComment" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="bookId" value="@Model.Id" />
+                            <div class="mb-3">
+                                <textarea id="commentText" name="text" class="form-control stylish-textarea"
+                                      rows="3" maxlength="1000" required
+                                      placeholder="نظر خود را بنویسید..."></textarea>
+                            </div>
+                            <button type="submit" class="btn backColor rounded-pill px-4">✍ ثبت نظر</button>
+                        </form>
+                    </div>
+                }
+
+
+
+
+                <br />
+                <div class="mt-auto">
+                    @if (!string.IsNullOrEmpty(searchQuery))
+                    {
+                        <!-- بازگشت با query -->
+                        <a asp-controller="BookSearch"
+                           asp-action="Index"
+                           asp-route-query="@searchQuery"
+                           class="btn backColor rounded-pill px-4 ">بازگشت به جستجو</a>
+                    }
+                    else
+                    {
+                        <!-- اگر query خالی بود -->
+                        <a href="javascript:history.back()"
+                           class="btn backColor rounded-pill px-4 ">بازگشت</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<style>
+    .star-rating {
+        font-size: 2rem;
+        color: #ddd;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .star {
+        transition: color 0.2s;
+    }
+
+        .star.selected {
+            color: #ffcc00;
+        }
+
+        .star.hovered {
+            color: #ffdd33;
+        }
+</style>
+
+@section Scripts {
+    <script>
+                document.addEventListener("DOMContentLoaded", function () {
+            const ratingContainer = document.querySelector(".star-rating");
+            if (!ratingContainer) return;
+
+            const stars = ratingContainer.querySelectorAll(".star");
+            const bookId = ratingContainer.dataset.bookId;
+            const loggedIn = ratingContainer.dataset.loggedIn === "true";
+            let userRated = parseInt(ratingContainer.dataset.userRating);
+
+            const avgRatingSpan = document.getElementById("avgRating");
+            const hoverRatingSpan = document.getElementById("hoverRating");
+
+            if (!loggedIn) {
+                stars.forEach(star => {
+                    star.style.cursor = "not-allowed";
+                    star.title = "برای امتیاز دادن ابتدا وارد شوید";
+                });
+                return;
+            }
+
+            stars.forEach(star => {
+                const value = parseInt(star.dataset.value);
+
+                // Hover
+                star.addEventListener("mouseenter", () => {
+                    hoverRatingSpan.textContent = value;
+                    stars.forEach(s => {
+                        s.classList.toggle("hovered", parseInt(s.dataset.value) <= value);
+                    });
+                });
+
+                star.addEventListener("mouseleave", () => {
+                    hoverRatingSpan.textContent = "";
+                    stars.forEach(s => {
+                        s.classList.remove("hovered");
+                    });
+                });
+
+                // Click
+                star.addEventListener("click", async () => {
+                    if (userRated > 0) {
+                        alert("شما قبلا به این کتاب امتیاز داده‌اید.");
+                        return;
+                    }
+
+                    try {
+                        const formData = new URLSearchParams();
+                        formData.append("bookId", bookId);
+                        formData.append("rating", value);
+
+                        const response = await fetch("/Books/Rate", {
+                            method: "POST",
+                            body: formData,
+                            headers: {
+                                "Content-Type": "application/x-www-form-urlencoded"
+                            }
+                        });
+
+                        if (!response.ok) {
+                            const text = await response.text();
+                            alert("خطا: " + text);
+                            return;
+                        }
+
+                        const data = await response.json();
+                        if (data.success) {
+                            avgRatingSpan.textContent = data.averageRating.toFixed(1);
+                            userRated = value;
+                            stars.forEach(s => {
+                                s.classList.toggle("selected", parseInt(s.dataset.value) <= value);
+                            });
+                            alert("امتیاز شما ثبت شد!");
+                        } else {
+                            alert("خطا در ثبت امتیاز.");
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        alert("خطا در اتصال به سرور");
+                    }
+                });
+            });
+        });
+
+    </script>
+
+}

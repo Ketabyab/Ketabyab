@@ -1,0 +1,216 @@
+﻿@model Ketabyab.Models.Entities.User
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+
+
+<div class="profile-page">
+    <div class="profile-container">
+
+        <!-- هدر پروفایل -->
+        <header class="profile-header">
+            <div class="avatar">👤</div>
+            <div class="user-details">
+                <h2>@Model.FullName</h2>
+                <p>@Model.Email</p>
+            </div>
+        </header>
+
+        <!-- بخش علاقه‌مندی‌ها -->
+        <section class="favorites-section">
+            <h3>📚 کتاب‌های علاقه‌مندی</h3>
+
+            @if (Model.FavoriteBook == null || !Model.FavoriteBook.Any())
+            {
+                <p class="muted">فعلاً کتابی اضافه نکردی. وقتی کتابی رو به علاقه‌مندی اضافه کنی اینجا نمایش داده میشه.</p>
+            }
+            else
+            {
+                <div class="row">
+                    @foreach (var fav in Model.FavoriteBook)
+                    {
+                        if (fav.Book == null) continue;
+                        <div class="col-md-3 col-sm-6 mb-4">
+                            <div class="card h-100 shadow-sm position-relative">
+                                <img src="@(string.IsNullOrEmpty(fav.Book.CoverImage) ? Url.Content("~/assets/placeholder-cover.jpg") : fav.Book.CoverImage)"
+                                     alt="@fav.Book.Title"
+                                     class="card-img-top"
+                                     style="height:200px; object-fit:cover;" />
+
+                                <!-- دکمه قلب -->
+                                <button class="btn btn-light rounded-circle position-absolute top-0 end-0 m-2 favorite-btn"
+                                        data-book-id="@fav.Book.Id">
+                                    <i class="bi bi-heart-fill text-danger"></i> <!-- قرمز چون توی علاقه‌مندی‌هاست -->
+                                </button>
+
+                                <div class="card-body text-center">
+                                    <h6 class="card-title">@fav.Book.Title</h6>
+                                    <p class="card-text text-muted">
+                                        @fav.Book.Author?.Name
+                                    </p>
+                                </div>
+                                <div class="mt-auto d-grid">
+                                    <!-- ارسال query به صفحه جزئیات -->
+                                    <a asp-controller="Books"
+                                       asp-action="Details"
+                                       asp-route-id="@fav.BookId"
+                                       class="btn rounded-pill px-4 backColor">جزئیات</a>
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                </div>
+            }
+        </section>
+
+
+
+        <!-- بخش تنظیمات -->
+        <section class="settings-section">
+            <h3>
+                ⚙ تنظیمات حساب
+                <span class="edit-icon" title="ویرایش اطلاعات">✏️</span>
+            </h3>
+
+            <form asp-controller="Account" asp-action="UpdateProfile" method="post" class="settings-form" id="settingsForm" style="display:none;">
+                <input type="hidden" name="Id" value="@Model.Id" /> <!-- شناسه کاربر -->
+
+                <div class="form-group">
+                    <label for="username">نام کاربری جدید</label>
+                    <input id="username" name="FullName" type="text" placeholder="@Model.FullName" value="@Model.FullName" />
+                </div>
+                <div class="form-group">
+                    <label for="email">ایمیل جدید</label>
+                    <input id="email" name="Email" type="email" placeholder="@Model.Email" value="@Model.Email" />
+                </div>
+                <div class="form-group">
+                    <label for="password">رمز عبور جدید</label>
+                    <input id="password" name="Password" type="password" placeholder="حداقل ۸ کاراکتر" minlength="8" />
+                </div>
+                <button type="submit" class="btn-save">💾 ذخیره تغییرات</button>
+            </form>
+
+        </section>
+
+
+        <!-- خروج -->
+        <div class="profile-actions">
+            <a asp-controller="Account" asp-action="Logout" class="btn-logout">خروج</a>
+        </div>
+
+    </div>
+</div>
+@section Scripts {
+    <script>
+        // گرفتن AntiForgeryToken
+        function getAntiForgeryToken() {
+            const el = document.querySelector('input[name="__RequestVerificationToken"]');
+            return el ? el.value : '';
+        }
+
+        document.querySelectorAll('.favorite-btn').forEach(btn => {
+            btn.addEventListener('click', async function (e) {
+                e.preventDefault();
+
+                const icon = this.querySelector("i");
+                const bookId = this.getAttribute("data-book-id");
+                if (!bookId) return;
+
+                const isFavorited = icon.classList.contains("bi-heart-fill"); // وضعیت فعلی
+
+                // تغییر سریع UI
+                if (isFavorited) {
+                    // اگر قبلا توی علاقمندی بوده → برداشتن قلب قرمز
+                    icon.classList.remove("bi-heart-fill", "text-danger");
+                    icon.classList.add("bi-heart");
+                } else {
+                    // اگر نبوده → قرمز کردن قلب
+                    icon.classList.remove("bi-heart");
+                    icon.classList.add("bi-heart-fill", "text-danger");
+                }
+
+                const token = getAntiForgeryToken();
+                const body = new URLSearchParams();
+                body.append('bookId', bookId);
+
+                try {
+                    const response = await fetch(isFavorited ? '/Favorites/Remove' : '/Favorites/Add', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+                            'RequestVerificationToken': token,
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        body: body.toString(),
+                        credentials: 'same-origin'
+                    });
+
+                    let data;
+                    try {
+                        data = await response.json();
+                    } catch (err) {
+                        data = null;
+                    }
+
+                    // اگر کاربر لاگین نیست → ریدایرکت به صفحه ورود
+                    if (data && data.redirect) {
+                        window.location.href = data.redirect;
+                        return;
+                    }
+
+                    // موفقیت → همون تغییر UI بمونه
+                    if (data && data.success) {
+                        return;
+                    }
+
+                    // خطا → برگردوندن وضعیت UI
+                    if (isFavorited) {
+                        icon.classList.remove("bi-heart");
+                        icon.classList.add("bi-heart-fill", "text-danger");
+                    } else {
+                        icon.classList.remove("bi-heart-fill", "text-danger");
+                        icon.classList.add("bi-heart");
+                    }
+                    alert(data?.message ?? "خطا در بروزرسانی علاقه‌مندی.");
+                } catch (err) {
+                    console.error("خطا در بروزرسانی علاقه‌مندی:", err);
+                    // برگردوندن وضعیت
+                    if (isFavorited) {
+                        icon.classList.remove("bi-heart");
+                        icon.classList.add("bi-heart-fill", "text-danger");
+                    } else {
+                        icon.classList.remove("bi-heart-fill", "text-danger");
+                        icon.classList.add("bi-heart");
+                    }
+                    alert("خطا در ارتباط با سرور. دوباره تلاش کنید.");
+                }
+            });
+        });
+    </script>
+
+
+    <script>
+        const editIcon = document.querySelector('.edit-icon');
+        const settingsForm = document.getElementById('settingsForm');
+
+        editIcon.addEventListener('click', () => {
+            if(settingsForm.style.display === "none" || settingsForm.style.display === ""){
+                settingsForm.style.display = "block";
+                editIcon.style.transform = "rotate(20deg)";
+            } else {
+                settingsForm.style.display = "none";
+                editIcon.style.transform = "rotate(0deg)";
+            }
+        });
+    </script>
+
+}
+

@@ -1,0 +1,49 @@
+/* _content/Ketabyab/Views/Shared/_Layout.cshtml.rz.scp.css */
+/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+a.navbar-brand[b-wf7oi49pdl] {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+a[b-wf7oi49pdl] {
+  color: #0077cc;
+}
+
+.btn-primary[b-wf7oi49pdl] {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.nav-pills .nav-link.active[b-wf7oi49pdl], .nav-pills .show > .nav-link[b-wf7oi49pdl] {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.border-top[b-wf7oi49pdl] {
+  border-top: 1px solid #e5e5e5;
+}
+.border-bottom[b-wf7oi49pdl] {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow[b-wf7oi49pdl] {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy[b-wf7oi49pdl] {
+  font-size: 1rem;
+  line-height: inherit;
+}
+
+.footer[b-wf7oi49pdl] {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}
